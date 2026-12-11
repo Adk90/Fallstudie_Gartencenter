@@ -12,8 +12,9 @@ Abgedeckt ist der Aussenbereich A1 mit den Komponenten Wasseranschluss, Ventil, 
 1. Diese README für Überblick und Zweck lesen.  
 2. Danach die technische Detailbeschreibung öffnen: [systembeschreibung.md](./systembeschreibung.md)
 3. Den Architekturentscheid lesen: [ADR-001 – Wetterberücksichtigung](./entscheidungen/ADR-001.md)
-4. Vorfallbericht öffnen: [berichte/vorfall-01.md](./berichte/vorfall-01.md)
-5. Direkter Sprung zum Protokollauszug im Bericht: [C1-Protokollauszug](./berichte/vorfall-01.md#c1-protokollauszug)
+4. Betriebsanleitung für Mitarbeitende: [Anweisung.md](./Anweisung.md)
+5. Vorfallbericht öffnen: [berichte/vorfall-01.md](./berichte/vorfall-01.md)
+6. Direkter Sprung zum Protokollauszug im Bericht: [C1-Protokollauszug](./berichte/vorfall-01.md#c1-protokollauszug)
 
 ## Was in der Systembeschreibung steht
 In der [systembeschreibung.md](./systembeschreibung.md) sind die technischen Inhalte dokumentiert:
@@ -32,5 +33,6 @@ In der [systembeschreibung.md](./systembeschreibung.md) sind die technischen Inh
   - **Windows:** `Strg+Shift+V` (Vorschau) oder `Strg+K` dann `V` (Vorschau neben Code)
 
 ## Weitere Dokumente
+- [Betriebsanleitung A1 (kurz)](./Anweisung.md)
 - [Bericht Vorfall 01 – Bewässerung nach Regen](./berichte/vorfall-01.md)
 - [ADR-001 – Wetterberücksichtigung](./entscheidungen/ADR-001.md)
