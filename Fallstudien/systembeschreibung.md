@@ -1,5 +1,7 @@
 # Systembeschreibung – Bewässerung Aussenbereich (A1)
 
+Dokumentstand: 12. Oktober 2026 
+
 ## Inhaltsverzeichnis
 
 - [1. Zweck und Geltungsbereich](#zweck)
@@ -14,6 +16,7 @@
 - [5. Daten und Grenzen](#daten-grenzen)
 - [6. Grafische Darstellung (Ablauf)](#grafik-ablauf)
 - [7. Grafische Systemübersicht](#grafik-system)
+- [8. Berichte](#berichte)
 
 <a id="zweck"></a>
 ## 1. Zweck und Geltungsbereich
@@ -46,7 +49,7 @@ Das System besteht aus folgenden Hauptkomponenten:
 
 Der Wasserweg ist für alle beschriebenen Bewässerungsläufe identisch:
 
-**W1 → V1 → D1 → Substrat der Topfpflanzen in A1**
+**W1 Anschluss → V1 Ventil → D1 Düsen → Substrat der Topfpflanzen**
 
 Das Wasser wird über den Wasseranschluss (W1) bereitgestellt. Der Controller (C1) steuert das elektrisch schaltbare Ventil (V1). Bei geöffnetem Ventil wird Wasser zu den Mikrosprühdüsen der Düsengruppe (D1) geleitet.
 
@@ -84,7 +87,8 @@ Eine verantwortliche Person kann über eine Handtaste am Steuergerät einen zus�
 Dabei gelten folgende Regeln:
 
 - Der manuelle Lauf wird unabhängig vom automatischen Zeitprogramm ausgelöst.
-- Beginn und Ende werden durch die Bedienperson bestimmt.
+- Beginn und Ende werden durch die Bedienperson bestimmt.  
+*(Dies ist jedoch unklar, allenfalls wird durch Betätigung nur eine Zyklus gestartet und frühzeitig beendet)*
 - Ein manueller Lauf verändert oder verschiebt keine der nächsten geplanten automatischen Bewässerungszeiten.
 - Anlass und Beobachtung der manuellen Bedienung sollen im papiergebundenen Betriebsjournal festgehalten werden.
 
@@ -131,8 +135,8 @@ Das Team ist vor allem morgens und abends vor Ort, tagsüber aber nicht durchgeh
 ## 5. Daten und Grenzen
 
 Das System verarbeitet:
-- Schaltbefehle von C1 an V1 (Datum, Uhrzeit, Betriebsart, Öffnen/Schliessen)
-- Einträge im Betriebsjournal (Beobachtungen, manuelle Eingriffe)
+- Schaltbefehle vom Controller C1 an Ventil V1 (Datum, Uhrzeit, Betriebsart, Öffnen/Schliessen)
+- Manuelle Einträge im Betriebsjournal (Beobachtungen, manuelle Eingriffe)
 
 Es fehlen:
 - Messung von Wasserfluss/-menge
@@ -144,20 +148,6 @@ Darum sind folgende Aussagen nicht sicher möglich:
 - Wie viel Wasser tatsächlich ausgebracht wurde
 - Ob Laufzeit und Rhythmus dem realen Pflanzenbedarf entsprechen
 - Ob C1 den Bedarf einzelner Pflanzen oder Ursachen sichtbarer Veränderungen erkennen kann
-
-<a id="grafik-ablauf"></a>
-## 6. Grafische Darstellung (Ablauf)
-
-```mermaid
-flowchart TD
-    A[06:00 oder 18:00 erreicht] --> B[C1 sendet Oeffnen an V1]
-    B --> C[Wasserweg: W1 -> V1 -> D1 -> Substrat in A1]
-    C --> D[10 Minuten Laufzeit]
-    D --> E[C1 sendet Schliessen an V1]
-    E --> F[Geraeteprotokoll: Datum, Uhrzeit, Betriebsart, Befehl]
-    M[Manueller Start/Stop per Handtaste] --> F
-    M --> N[Eintrag im Betriebsjournal]
-```
 
 <a id="grafik-system"></a>
 ## 7. Grafische Systemübersicht
@@ -173,3 +163,8 @@ flowchart TD
     T[Verantwortliche Person\nHandtaste] --> C1
     T --> BJ[Betriebsjournal]
 ```
+
+<a id="berichte"></a>
+## 8. Berichte
+
+- [Bericht Vorfall 01 – Bewässerung nach Regen](./berichte/vorfall-01.md)
