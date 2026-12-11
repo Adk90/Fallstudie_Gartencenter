@@ -30,4 +30,4 @@ In der [systembeschreibung.md](./systembeschreibung.md) sind die technischen Inh
   - **Windows:** `Strg+Shift+V` (Vorschau) oder `Strg+K` dann `V` (Vorschau neben Code)
 
 ## Weitere Dokumente
-Weitere Unterlagen können später im selben Ordner [Fallstudien](./) ergänzt und von hier verlinkt werden.
+- [Bericht Vorfall 01 – Bewässerung nach Regen](./berichte/vorfall-01.md)
