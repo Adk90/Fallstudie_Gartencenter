@@ -81,7 +81,7 @@ Nach Ablauf von zehn Minuten sendet der Controller einen Schliessbefehl.
 
 Das Zeitprogramm enthält weiterhin die festen geplanten Termine 06:00 und 18:00 Uhr. Ab dem 21. Oktober 2026 prüft C1 bei jedem geplanten Termin die Wetterangaben des Wetterdienstes M1, bevor ein Befehl zum Öffnen von V1 gesendet wird.
 
-Der neue Wetterstand unterscheidet sich klar vom bisherigen Zeitprogramm: Das frühere Programm führte jeden Lauf unabhängig vom Wetter aus. Der neue Stand behält die Termine und die Laufzeit von zehn Minuten bei, kann einen Lauf aber bei gültigen Wetterangaben ausfallen oder einmal verschieben lassen.
+Der neue Wetterstand unterscheidet sich klar vom bisherigen Zeitprogramm: Das frühere Programm führte jeden Lauf unabhängig vom Wetter aus. Der neue Stand behält die Termine und die Laufzeit von zehn Minuten bei, kann einen Lauf aber bei gültigen Wetterangaben ausfallen lassen.
 
 Der Entscheidungsumfang enthält keine zusätzlichen automatischen Läufe zwischen 06:00 und 18:00 Uhr.
 
@@ -110,14 +110,14 @@ Die Angaben werden nur für die geplanten Läufe um 06:00 und 18:00 Uhr ausgewer
 
 Gemäss [ADR-001](./entscheidungen/ADR-001.md) gilt:
 
-- Ist Regen in der vergangenen Stunde gültig beobachtet und liegt keine gültige positive Schauerprognose vor, wird der geplante Lauf einmalig um eine Stunde verschoben: 06:00 auf 07:00 oder 18:00 auf 19:00 Uhr.
+- Ist Regen in der vergangenen Stunde gültig beobachtet, fällt der geplante Lauf aus.
 - Ist eine positive Schauerprognose gültig, fällt der geplante Lauf aus.
 - Enthalten Beobachtung und Prognose keine positive Regenangabe, findet der Lauf statt.
 - Fehlt eine Angabe oder ist sie ungültig, wird sie wie nicht verfügbar behandelt. Eine fehlende oder ungültige Angabe verhindert keinen geplanten Lauf, solange keine andere gültige Angabe dagegen spricht.
 
-Beim verschobenen Lauf werden Beobachtung und Prognose einmalig erneut ausgewertet. Beobachteter Regen oder eine positive Prognose führt dann zum endgültigen Ausfall. Die Verschiebung erzeugt keinen weiteren Lauf und ändert keine spätere feste geplante Zeit.
+Damit gilt: Bereits ein gültiger Regenhinweis (Beobachtung oder Prognose) führt zum Ausfall des geplanten Laufs.
 
-Die Wetterangaben ersetzen weder die Prüfung durch Verantwortliche noch die manuelle Bedienung. Mitarbeitende können eingreifen, wenn Daten wiederholt fehlen oder ungültig sind, Werte widersprüchlich wirken oder lokale Pflanzenbeobachtungen den Start oder Ausfall eines Laufs unplausibel machen.
+Die Wetterangaben ersetzen weder die Prüfung durch Verantwortliche noch die manuelle Bedienung. Mitarbeitende können eingreifen, wenn Daten wiederholt fehlen oder ungültig sind, Werte widersprüchlich wirken oder lokale Pflanzenbeobachtungen den Start oder Ausfall eines Laufs unplausibel machen. Wenn trockene Pflanzen festgestellt werden, kann jederzeit manuell über die Handtaste gestartet werden.
 
 <a id="protokollierung"></a>
 ## 4. Protokollierung und Dokumentation
@@ -177,6 +177,20 @@ Darum sind folgende Aussagen nicht sicher möglich:
 - Wie viel Wasser tatsächlich ausgebracht wurde
 - Ob Laufzeit und Rhythmus dem realen Pflanzenbedarf entsprechen
 - Ob C1 den Bedarf einzelner Pflanzen oder Ursachen sichtbarer Veränderungen erkennen kann
+
+<a id="grafik-ablauf"></a>
+## 6. Grafische Darstellung (Ablauf)
+
+```mermaid
+flowchart TD
+    P[Geplanter Lauf 06:00 oder 18:00]
+    P --> Q{M1-Daten gueltig?}
+    Q -->|Ja| R{Regen beobachtet<br/>oder Schauer prognostiziert?}
+    Q -->|Nein| S[Lauf ausfuehren]
+    R -->|Ja| T[Lauf ausfallen lassen]
+    R -->|Nein| S
+    U[Personalpruefung vor Ort] -->|Toepfe trocken| V[Manuell starten per Handtaste]
+```
 
 <a id="grafik-system"></a>
 ## 7. Grafische Systemübersicht
