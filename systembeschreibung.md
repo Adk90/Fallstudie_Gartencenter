@@ -1,6 +1,6 @@
 # Systembeschreibung – Bewässerung Aussenbereich (A1)
 
-Dokumentstand: 12. Oktober 2026 
+Dokumentstand: Wetterstand gemäss ADR-001, gültig ab 21. Oktober 2026
 
 ## Inhaltsverzeichnis
 
@@ -10,6 +10,7 @@ Dokumentstand: 12. Oktober 2026
 - [3. Steuerung und Betriebsarten](#steuerung)
 - [3.1 Automatischer Betrieb](#automatik)
 - [3.2 Manueller Betrieb](#manuell)
+- [3.3 Wetteranbindung](#wetteranbindung)
 - [4. Protokollierung und Dokumentation](#protokollierung)
 - [4.1 Geräteprotokoll](#geraeteprotokoll)
 - [4.2 Papiergebundenes Betriebsjournal](#betriebsjournal)
@@ -41,7 +42,8 @@ Das System besteht aus folgenden Hauptkomponenten:
 | W1 | Wasseranschluss | Stellt das Wasser für die Bewässerung bereit. |
 | V1 | Elektrisches Ventil | Gibt den Wasserfluss frei oder unterbricht ihn. |
 | D1 | Düsengruppe | Mehrere bodennah angeordnete Mikrosprühdüsen zur Bewässerung des Substrats. |
-| C1 | Controller | Steuert das Ventil anhand eines festen Zeitprogramms oder manueller Bedienung. |
+| C1 | Controller | Steuert das Ventil anhand des festen Zeitprogramms, der Wetterregel oder manueller Bedienung. |
+| M1 | Wetterdienst | Liefert Beobachtungs- und Prognosedaten für die Umgebung von A1. |
 | A1 | Aussenbereich | Bewässerungsfläche mit ungefähr 180 Topfpflanzen. |
 
 <a id="wasserfuehrung"></a>
@@ -60,7 +62,7 @@ Die Düsen sind bodennah angeordnet und richten den Wasserstrahl auf das Substra
 
 Die Steuerung erfolgt durch den Controller (C1). Dieser unterstützt zwei Betriebsarten:
 
-- Automatischer Betrieb über ein fest hinterlegtes Zeitprogramm.
+- Automatischer Betrieb über ein fest hinterlegtes Zeitprogramm, das ab dem 21. Oktober 2026 Wetterangaben berücksichtigt.
 - Manueller Betrieb über eine Handtaste am Steuergerät.
 
 <a id="automatik"></a>
@@ -77,7 +79,11 @@ Zu Beginn eines Bewässerungslaufs sendet der Controller einen Öffnungsbefehl a
 
 Nach Ablauf von zehn Minuten sendet der Controller einen Schliessbefehl.
 
-Das Zeitprogramm ist fest hinterlegt. Die Bewässerungszeiten werden unabhängig von aktuellen Wetterbedingungen oder dem tatsächlichen Wasserbedarf der Pflanzen ausgeführt.
+Das Zeitprogramm enthält weiterhin die festen geplanten Termine 06:00 und 18:00 Uhr. Ab dem 21. Oktober 2026 prüft C1 bei jedem geplanten Termin die Wetterangaben des Wetterdienstes M1, bevor ein Befehl zum Öffnen von V1 gesendet wird.
+
+Der neue Wetterstand unterscheidet sich klar vom bisherigen Zeitprogramm: Das frühere Programm führte jeden Lauf unabhängig vom Wetter aus. Der neue Stand behält die Termine und die Laufzeit von zehn Minuten bei, kann einen Lauf aber bei gültigen Wetterangaben ausfallen oder einmal verschieben lassen.
+
+Der Entscheidungsumfang enthält keine zusätzlichen automatischen Läufe zwischen 06:00 und 18:00 Uhr.
 
 <a id="manuell"></a>
 ### 3.2 Manueller Betrieb
@@ -91,6 +97,27 @@ Dabei gelten folgende Regeln:
 *(Dies ist jedoch unklar, allenfalls wird durch Betätigung nur eine Zyklus gestartet und frühzeitig beendet)*
 - Ein manueller Lauf verändert oder verschiebt keine der nächsten geplanten automatischen Bewässerungszeiten.
 - Anlass und Beobachtung der manuellen Bedienung sollen im papiergebundenen Betriebsjournal festgehalten werden.
+
+<a id="wetteranbindung"></a>
+### 3.3 Wetteranbindung
+
+Für A1 kann C1 ab dem 21. Oktober 2026 vom Wetterdienst M1 zwei getrennte Angaben erhalten:
+
+- Beobachtung, ob in der vergangenen Stunde Regen in der Umgebung von A1 gemeldet wurde.
+- Prognose, ob für die kommende Stunde ein Schauer vorhergesagt wird.
+
+Die Angaben werden nur für die geplanten Läufe um 06:00 und 18:00 Uhr ausgewertet. Beobachteter Regen und Prognose sind getrennte Datenarten. Sie werden nicht als Messung der Boden- oder Topffeuchtigkeit interpretiert.
+
+Gemäss [ADR-001](./entscheidungen/ADR-001.md) gilt:
+
+- Ist Regen in der vergangenen Stunde gültig beobachtet und liegt keine gültige positive Schauerprognose vor, wird der geplante Lauf einmalig um eine Stunde verschoben: 06:00 auf 07:00 oder 18:00 auf 19:00 Uhr.
+- Ist eine positive Schauerprognose gültig, fällt der geplante Lauf aus.
+- Enthalten Beobachtung und Prognose keine positive Regenangabe, findet der Lauf statt.
+- Fehlt eine Angabe oder ist sie ungültig, wird sie wie nicht verfügbar behandelt. Eine fehlende oder ungültige Angabe verhindert keinen geplanten Lauf, solange keine andere gültige Angabe dagegen spricht.
+
+Beim verschobenen Lauf werden Beobachtung und Prognose einmalig erneut ausgewertet. Beobachteter Regen oder eine positive Prognose führt dann zum endgültigen Ausfall. Die Verschiebung erzeugt keinen weiteren Lauf und ändert keine spätere feste geplante Zeit.
+
+Die Wetterangaben ersetzen weder die Prüfung durch Verantwortliche noch die manuelle Bedienung. Mitarbeitende können eingreifen, wenn Daten wiederholt fehlen oder ungültig sind, Werte widersprüchlich wirken oder lokale Pflanzenbeobachtungen den Start oder Ausfall eines Laufs unplausibel machen.
 
 <a id="protokollierung"></a>
 ## 4. Protokollierung und Dokumentation
@@ -137,11 +164,13 @@ Das Team ist vor allem morgens und abends vor Ort, tagsüber aber nicht durchgeh
 Das System verarbeitet:
 - Schaltbefehle vom Controller C1 an Ventil V1 (Datum, Uhrzeit, Betriebsart, Öffnen/Schliessen)
 - Manuelle Einträge im Betriebsjournal (Beobachtungen, manuelle Eingriffe)
+- Vom Wetterdienst M1 gelieferte Beobachtungs- und Prognoseangaben für A1
 
 Es fehlen:
 - Messung von Wasserfluss/-menge
 - Rückmeldung, ob V1/D1 tatsächlich funktionieren
-- Wetterdaten sowie Messwerte zu Bodenfeuchte und Lufttemperatur
+- Messwerte zu Bodenfeuchte und Lufttemperatur
+- Eine Messung der Feuchtigkeit einzelner oder aller Töpfe
 
 Darum sind folgende Aussagen nicht sicher möglich:
 - Ob ein Befehl technisch korrekt ausgeführt wurde
@@ -162,9 +191,11 @@ flowchart TD
     C1 --> GP[Geraeteprotokoll]
     T[Verantwortliche Person\nHandtaste] --> C1
     T --> BJ[Betriebsjournal]
+    M1[Wetterdienst M1] -- Beobachtung und Prognose --> C1
 ```
 
 <a id="berichte"></a>
 ## 8. Berichte
 
 - [Bericht Vorfall 01 – Bewässerung nach Regen](./berichte/vorfall-01.md)
+- [ADR-001 – Wetterberücksichtigung](./entscheidungen/ADR-001.md)
