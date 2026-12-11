@@ -24,7 +24,7 @@ Grundlage: [ADR-001](./entscheidungen/ADR-001.md)
 | Situation vor Ort | Handlung |
 |---|---|
 | Töpfe wirken trocken | Lauf **manuell per Handtaste starten** |
-| Töpfe sind sichtbar nass | Nicht manuell starten, Zustand beobachten |
+| Töpfe sind sichtbar nass | Nicht manuell starten, Zustand beobachten, falls Bewässerung läft, diese manuell stoppen.|
 | Wetterdaten wirken unplausibel/widersprüchlich | Vor-Ort-Zustand prüfen und bei Bedarf manuell starten |
 
 ## Dokumentation (Pflicht)
